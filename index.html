@@ -7,6 +7,12 @@
 <title>Disney Christmas Challenge | โรงเรียนบึงกาฬ</title>
 <link rel="stylesheet" href="style.css?v=choice33">
 <script src="config.js" defer></script><script src="festive.js?v=choice33" defer></script><script src="app.js?v=choice33" defer></script>
+<style>
+footer .footer-inner{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 18px}
+footer .footer-inner>span:last-child{text-align:right}
+footer .credit{color:#21385a;font-size:14px;text-align:center;line-height:1.65;text-wrap:balance}
+@media(max-width:1080px){footer .footer-inner{grid-template-columns:1fr;gap:5px}footer .footer-inner>span:last-child{text-align:center}}
+</style>
 </head>
 <body>
 <header class="header"><div class="shell nav"><button class="wordmark" data-nav="play" aria-label="หน้าแรก"><span class="crest"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3.1 8.9L28 14l-8.9 3.1L16 26l-3.1-8.9L4 14l8.9-3.1z" fill="currentColor"/><path d="M25 21v8M21 25h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span><strong>Christmas Challenge</strong><small>โรงเรียนบึงกาฬ</small></span></button><nav aria-label="เมนูหลัก"><button class="nav-button active" data-nav="play">ทายชุดครู</button><button class="nav-button" data-nav="prizes">ของรางวัล</button><button class="nav-button" data-nav="results">ประกาศผล</button></nav><button class="admin-link" data-nav="admin"><span>♙</span> แอดมิน</button></div></header>
@@ -28,7 +34,7 @@
 <section id="results" class="view hidden"><div class="page-hero"><div class="eyebrow">✦ The Magic Revealed</div><h1>เฉลยและผู้โชคดี</h1><p>ติดตามคำตอบที่ถูกต้องและการประกาศรางวัล</p></div><div id="result-body"></div></section>
 <section id="admin" class="view hidden"><div class="page-heading"><div><div class="eyebrow">Event Control</div><h1>จัดการกิจกรรม</h1></div><button id="logout" class="button outline hidden">ออกจากระบบ</button></div><div id="admin-body"></div></section>
 </main>
-<footer><div class="shell footer-inner"><span>✦ Christmas Costume Challenge • โรงเรียนบึงกาฬ</span><span>กิจกรรมเพื่อความสนุกในโรงเรียน</span></div></footer>
+<footer><div class="shell footer-inner"><span>✦ Christmas Costume Challenge • โรงเรียนบึงกาฬ</span><span class="credit">จัดทำโดย <strong>นายเนติธร สุริยะกาญจน์ (ครูลีโอ)</strong></span><span>กิจกรรมเพื่อความสนุกในโรงเรียน</span></div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <dialog id="success-dialog"><div class="success-icon">✓</div><h2>รับคำทายเรียบร้อย!</h2><p>ติดตามการเปิดเฉลยและประกาศผู้ได้รับรางวัลได้ในเมนูประกาศผล</p><p id="success-timestamp" style="font-weight:700;color:#294c6d" aria-live="polite"></p><button id="success-close" class="button gold full">รับทราบ</button><button id="demo-retry" class="button outline full hidden" type="button" style="margin-top:10px">ทดลองกรอกและส่งอีกครั้ง</button></dialog>
 <dialog id="duplicate-dialog" aria-labelledby="duplicate-title" aria-describedby="duplicate-detail"><div class="duplicate-icon" aria-hidden="true">!</div><h2 id="duplicate-title">รหัสนักเรียนนี้ส่งคำตอบแล้ว</h2><p id="duplicate-id" class="duplicate-id"></p><p id="duplicate-detail">ระบบอนุญาตให้ส่งคำตอบได้เพียง 1 ครั้งต่อรหัสนักเรียน คำตอบเดิมและเวลาที่ส่งครั้งแรกยังคงอยู่ ไม่ถูกแก้ไข หากกรอกรหัสผิด กรุณาตรวจสอบรหัสนักเรียนอีกครั้ง</p><button id="duplicate-close" class="button gold full" type="button">รับทราบ</button></dialog>
