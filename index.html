@@ -5,8 +5,8 @@
 <meta name="theme-color" content="#101d44">
 <meta name="description" content="กิจกรรมทายชุดครูวันคริสต์มาส โรงเรียนบึงกาฬ">
 <title>Disney Christmas Challenge | โรงเรียนบึงกาฬ</title>
-<link rel="stylesheet" href="style.css?v=drive35">
-<script src="config.js" defer></script><script src="festive.js?v=drive35" defer></script><script src="app.js?v=drive35" defer></script>
+<link rel="stylesheet" href="style.css?v=auto36">
+<script src="config.js" defer></script><script src="festive.js?v=auto36" defer></script><script src="app.js?v=auto36" defer></script>
 <style>
 footer .footer-inner{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 18px}
 footer .footer-inner>span:last-child{text-align:right}
@@ -19,10 +19,14 @@ footer .credit{color:#21385a;font-size:14px;text-align:center;line-height:1.65;t
 #musicBar summary b:after{content:"♫ เปิดเครื่องเล่น"}
 #musicBar[open] summary b:after{content:"ปิดและหยุดเพลง"}
 .driveSlot{text-align:center;font:14px system-ui;padding:0 10px 12px}
-#musicBar .driveSlot iframe,#musicDialog .driveSlot iframe{display:block;border:0;width:min(100%,440px);height:128px;border-radius:14px;margin:0 auto 9px}
+#musicBar .driveSlot iframe,#musicDialog .driveSlot iframe{display:block;border:0;width:min(100%,540px);height:210px;border-radius:14px;margin:0 auto 9px}
 #musicBar .driveSlot a{color:#ffedc6}
 @media(max-width:520px){#musicBar summary{font-size:15px;padding:9px}#musicBar summary b{font-size:12px;padding:7px}}
+#musicDialog{width:min(600px,94vw);box-sizing:border-box}
+@media(max-width:530px){#musicBar .driveSlot iframe,#musicDialog .driveSlot iframe{height:230px}.driveSlot{padding-inline:2px}}
+#musicBar .driveSlot audio{width:min(100%,520px);display:block;margin:auto;height:44px}
 </style>
+
 </head>
 <body>
 <header class="header"><div class="shell nav"><button class="wordmark" data-nav="play" aria-label="หน้าแรก"><span class="crest"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3.1 8.9L28 14l-8.9 3.1L16 26l-3.1-8.9L4 14l8.9-3.1z" fill="currentColor"/><path d="M25 21v8M21 25h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span><strong>Christmas Challenge</strong><small>โรงเรียนบึงกาฬ</small></span></button><nav aria-label="เมนูหลัก"><button class="nav-button active" data-nav="play">ทายชุดครู</button><button class="nav-button" data-nav="prizes">ของรางวัล</button><button class="nav-button" data-nav="results">ประกาศผล</button></nav><button class="admin-link" data-nav="admin"><span>♙</span> แอดมิน</button></div></header>
