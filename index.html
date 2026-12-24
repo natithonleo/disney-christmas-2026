@@ -5,22 +5,28 @@
 <meta name="theme-color" content="#101d44">
 <meta name="description" content="กิจกรรมทายชุดครูวันคริสต์มาส โรงเรียนบึงกาฬ">
 <title>Disney Christmas Challenge | โรงเรียนบึงกาฬ</title>
-<link rel="stylesheet" href="style.css?v=choice33">
-<script src="config.js" defer></script><script src="festive.js?v=choice33" defer></script><script src="app.js?v=choice33" defer></script>
+<link rel="stylesheet" href="style.css?v=drive35">
+<script src="config.js" defer></script><script src="festive.js?v=drive35" defer></script><script src="app.js?v=drive35" defer></script>
 <style>
 footer .footer-inner{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 18px}
 footer .footer-inner>span:last-child{text-align:right}
 footer .credit{color:#21385a;font-size:14px;text-align:center;line-height:1.65;text-wrap:balance}
 @media(max-width:1080px){footer .footer-inner{grid-template-columns:1fr;gap:5px}footer .footer-inner>span:last-child{text-align:center}}
+#musicBar:not([hidden]){display:block;padding:0;border:1px solid #c2a260}
+#musicBar summary{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;cursor:pointer;gap:8px;list-style:none}
+#musicBar summary::-webkit-details-marker{display:none}
+#musicBar summary b{font:600 14px system-ui;background:#ffe3a7;color:#102343;border-radius:99px;padding:7px 15px}
+#musicBar summary b:after{content:"♫ เปิดเครื่องเล่น"}
+#musicBar[open] summary b:after{content:"ปิดและหยุดเพลง"}
+.driveSlot{text-align:center;font:14px system-ui;padding:0 10px 12px}
+#musicBar .driveSlot iframe,#musicDialog .driveSlot iframe{display:block;border:0;width:min(100%,440px);height:128px;border-radius:14px;margin:0 auto 9px}
+#musicBar .driveSlot a{color:#ffedc6}
+@media(max-width:520px){#musicBar summary{font-size:15px;padding:9px}#musicBar summary b{font-size:12px;padding:7px}}
 </style>
 </head>
 <body>
 <header class="header"><div class="shell nav"><button class="wordmark" data-nav="play" aria-label="หน้าแรก"><span class="crest"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3.1 8.9L28 14l-8.9 3.1L16 26l-3.1-8.9L4 14l8.9-3.1z" fill="currentColor"/><path d="M25 21v8M21 25h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span><strong>Christmas Challenge</strong><small>โรงเรียนบึงกาฬ</small></span></button><nav aria-label="เมนูหลัก"><button class="nav-button active" data-nav="play">ทายชุดครู</button><button class="nav-button" data-nav="prizes">ของรางวัล</button><button class="nav-button" data-nav="results">ประกาศผล</button></nav><button class="admin-link" data-nav="admin"><span>♙</span> แอดมิน</button></div></header>
-<div class="shell" id="musicBar" hidden>
-<span>♫ &nbsp; Christmas Melodies</span>
-<button class="button" id="playMusic" type="button">▶ ฟังเพลงคริสต์มาส</button><audio hidden controls preload="none" aria-label="เพลงประกอบ"></audio>
-<div id="drivePlayer" hidden></div>
-</div>
+<details class="shell" id="musicBar" hidden><summary><span>Christmas Melodies</span><b></b></summary><div class="driveSlot"></div></details>
 <main class="shell">
 <div id="connection-notice" class="notice hidden" role="status"></div>
 <section id="play" class="view">
@@ -38,5 +44,5 @@ footer .credit{color:#21385a;font-size:14px;text-align:center;line-height:1.65;t
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <dialog id="success-dialog"><div class="success-icon">✓</div><h2>รับคำทายเรียบร้อย!</h2><p>ติดตามการเปิดเฉลยและประกาศผู้ได้รับรางวัลได้ในเมนูประกาศผล</p><p id="success-timestamp" style="font-weight:700;color:#294c6d" aria-live="polite"></p><button id="success-close" class="button gold full">รับทราบ</button><button id="demo-retry" class="button outline full hidden" type="button" style="margin-top:10px">ทดลองกรอกและส่งอีกครั้ง</button></dialog>
 <dialog id="duplicate-dialog" aria-labelledby="duplicate-title" aria-describedby="duplicate-detail"><div class="duplicate-icon" aria-hidden="true">!</div><h2 id="duplicate-title">รหัสนักเรียนนี้ส่งคำตอบแล้ว</h2><p id="duplicate-id" class="duplicate-id"></p><p id="duplicate-detail">ระบบอนุญาตให้ส่งคำตอบได้เพียง 1 ครั้งต่อรหัสนักเรียน คำตอบเดิมและเวลาที่ส่งครั้งแรกยังคงอยู่ ไม่ถูกแก้ไข หากกรอกรหัสผิด กรุณาตรวจสอบรหัสนักเรียนอีกครั้ง</p><button id="duplicate-close" class="button gold full" type="button">รับทราบ</button></dialog>
-<dialog id="musicDialog"><h3>ทดสอบเพลงจาก Drive</h3><audio controls preload="none"></audio><div hidden></div><form method="dialog"><button class="button dark">หยุดและปิด</button></form></dialog><dialog id="choice-view" aria-label="ขยายภาพตัวเลือก"><form method="dialog"><button class="button outline">ปิดรูป</button></form><div id="choice-picture"></div></dialog></body>
+<dialog id="musicDialog"><h3>ทดสอบเพลง</h3><div class="driveSlot"></div><form method="dialog"><button class="button dark">หยุดและปิด</button></form></dialog><dialog id="choice-view" aria-label="ขยายภาพตัวเลือก"><form method="dialog"><button class="button outline">ปิดรูป</button></form><div id="choice-picture"></div></dialog></body>
 </html>

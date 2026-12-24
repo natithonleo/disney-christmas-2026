@@ -1,45 +1,27 @@
 (()=>{
- const bar=document.querySelector('#musicBar'),start=document.querySelector('#playMusic');
- const audio=bar.querySelector('audio'),backup=document.querySelector('#drivePlayer');
- const key='bungkan.christmas.volume';
- let source='',userVolume=null;
- try{const saved=localStorage.getItem(key);if(saved!==null&&+saved>=0&&+saved<=1)userVolume=+saved}catch{}
- audio.onvolumechange=()=>{userVolume=audio.volume;try{localStorage.setItem(key,String(userVolume))}catch{}};
- function clear(a,b){
-  a.onerror=null;a.pause();a.removeAttribute('src');a.load();a.hidden=b.hidden=true;b.replaceChildren()
+ const bar=document.querySelector('#musicBar'),slot=bar.querySelector('.driveSlot'),dialog=document.querySelector('#musicDialog'),test=dialog.querySelector('.driveSlot');
+ let source='';
+ function mount(box,url){
+  if(!window.validMusic(url))return;
+  const key=new URL(url).searchParams.get('resourcekey');
+  const base='https://drive.google.com/file/d/'+driveId(url)+'/',suffix=key?'?resourcekey='+encodeURIComponent(key):'';
+  const f=document.createElement('iframe'),a=document.createElement('a');
+  f.title='เพลงคริสต์มาสจาก Google Drive';f.src=base+'preview'+suffix;
+  a.href=base+'view'+suffix;a.target='_blank';a.rel='noopener noreferrer';a.textContent='เปิดใน Google Drive ↗';
+  box.replaceChildren(f,a)
  }
- function play(a,b,url,level,loop){
-  const id=driveId(url);if(!id)return;
-  clear(a,b);a.hidden=false;a.loop=loop;a.volume=Math.min(1,Math.max(0,Number(level)||0));
-  const token='https://drive.usercontent.google.com/download?export=download&id='+id;
-  const k=new URL(url).searchParams.get('resourcekey');
-  const suffix=k?'&resourcekey='+encodeURIComponent(k):'';
-  const fallback=()=>{
-   if(a.getAttribute('src')!==token+suffix||!b.hidden)return;
-   a.pause();a.hidden=true;b.hidden=false;
-   const frame=document.createElement('iframe'),link=document.createElement('a');
-   frame.title='ฟังเพลงผ่าน Google Drive';frame.width='260';frame.height='112';
-   frame.src='https://drive.google.com/file/d/'+id+'/preview'+(k?'?resourcekey='+encodeURIComponent(k):'');
-   link.href=frame.src.replace('/preview','/view');link.target='_blank';link.rel='noopener noreferrer';link.textContent='เปิดใน Google Drive ↗';
-   b.replaceChildren('เล่นโดยตรงไม่ได้ ลองกดเล่นในกรอบ Drive หรือส่งคำทายต่อได้เลย',frame,link)
-  };
-  a.onerror=fallback;a.src=token+suffix;
-  a.play().catch(e=>{if(e.name!=='AbortError'&&e.name!=='NotAllowedError')fallback()})
- }
+ bar.ontoggle=()=>{if(bar.open&&source)mount(slot,source);else slot.replaceChildren()};
  window.applyMusic=m=>{
-  const next=m?.enabled&&driveId(m.url)?m.url:'';
-  if(next!==source){clear(audio,backup);source=next;start.hidden=false}
-  bar.hidden=!source;
-  if(source){audio.loop=!!m.loop;start.onclick=()=>{start.hidden=true;play(audio,backup,source,userVolume??Number(m.volume??30)/100,!!m.loop)}}
+  const next=m?.enabled&&window.validMusic(m.url)?m.url:'';
+  if(next===source)return;
+  source=next;bar.open=false;slot.replaceChildren();bar.hidden=!source
  };
  document.addEventListener('click',e=>{
   if(!e.target.closest('#testMusic'))return;
   const url=document.querySelector('#mus-url').value.trim();
-  if(!driveId(url)){toast('กรุณาวางลิงก์ไฟล์ Google Drive');return}
-  const dialog=document.querySelector('#musicDialog'),p=dialog.querySelector('audio'),b=dialog.querySelector('div');
-  audio.pause();if(!backup.hidden){clear(audio,backup);start.hidden=false}
-  dialog.onclose=()=>clear(p,b);dialog.showModal();
-  play(p,b,url,document.querySelector('#mus-volume').value/100,document.querySelector('#mus-loop').checked)
+  if(!window.validMusic(url))return toast('กรุณาวางลิงก์ไฟล์เพลง Google Drive');
+  bar.open=false;slot.replaceChildren();mount(test,url);
+  dialog.onclose=()=>test.replaceChildren();dialog.showModal()
  });
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  function burst(parent,x,y,n,r){
