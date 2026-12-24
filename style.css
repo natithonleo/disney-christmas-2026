@@ -30,24 +30,14 @@ body{background:radial-gradient(ellipse at 10% 0,#fff8e8,transparent 38%),linear
 #question-list .question p,#question-list input{font-size:clamp(18px,2vw,22px);line-height:1.65}
 #question-list .answered{border-color:#24775c}
 #question-list .answered h3:after{content:" ✓";color:#14815e}
-#musicBar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#142441;color:#ffe3a7;padding:8px 20px;border-radius:20px;margin:14px auto;font:italic bold 19px Georgia}
-#musicBar audio,#musicBar iframe{max-width:100%;height:38px}
-#musicBar iframe{height:112px;border:none;display:block}
-#drivePlayer{max-width:100%}
-#drivePlayer a{color:white}
 .magicStar{position:fixed;pointer-events:none;font-size:20px;line-height:1;z-index:99999}
 button:active:not(:disabled){scale:.96}
 #success-dialog[open]{animation:present .4s ease-out}
 @keyframes present{from{opacity:.3;scale:.85}70%{scale:1.03}}
-@media(max-width:760px){.hero{background:#091937 url(assets/winter.webp) center top/100% auto no-repeat;padding:43vw 20px 24px;min-height:0;align-items:end}.hero:before{background:linear-gradient(transparent 31vw,#091937 46vw)}.hero h1{font-size:32px}#musicBar:not([hidden]){justify-content:center}#musicBar audio{width:100%}}
+@media(max-width:760px){.hero{background:#091937 url(assets/winter.webp) center top/100% auto no-repeat;padding:43vw 20px 24px;min-height:0;align-items:end}.hero:before{background:linear-gradient(transparent 31vw,#091937 46vw)}.hero h1{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.hero:after,#success-dialog[open]{animation:none}button:active:not(:disabled){scale:1}}
 .hero{background-position:right center}
 @media(max-width:760px){.hero{background-position:top center;padding-top:34vw}.hero:before{background:linear-gradient(transparent 22vw,#091937 34vw)}}
-#playMusic{background:#ffe3a7;color:#112442;border-radius:30px}
-#drivePlayer iframe,#musicDialog iframe{display:block;border:0;max-width:100%}
-#musicDialog audio{max-width:100%}
-#musicDialog form,#testMusic{margin:14px 0}
-#musicBar [hidden],#musicDialog [hidden]{display:none!important}
 .pick{padding:0;border:0;margin:12px 0 0;min-width:0}.pick legend{padding:0 0 10px;color:#53627e;font-size:14px;font-weight:600}
 .pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pick-card{min-width:0;position:relative;display:flex;flex-direction:column}
