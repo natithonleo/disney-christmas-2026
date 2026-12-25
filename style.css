@@ -81,7 +81,7 @@ body:before{content:"";inset:0;position:fixed;z-index:-1;pointer-events:none;opa
 #play .reward-teaser small{color:white}
 #play .count-pill{background:#9d233c;color:white}
 #play .progress>div{background:linear-gradient(90deg,#14725a,#e0ad4c)}
-#play .identity:after{content:"";display:block;background:url(assets/helpers.webp) no-repeat center/contain;min-height:112px;mix-blend-mode:multiply}
+#play .identity:after{content:"";display:block;background:url(assets/registration-bunny.webp) no-repeat center/contain;min-height:112px;mix-blend-mode:multiply}
 #prize-grid>.prize-card:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;background:linear-gradient(110deg,white 50%,#fff6e4)}
 #prize-grid>.prize-card:only-child .prize-content{padding:clamp(20px,4vw,55px)}
 #prize-grid>.prize-card:only-child h3{font-size:clamp(23px,2vw,30px);color:#8d203a}
@@ -91,7 +91,7 @@ body:before{content:"";inset:0;position:fixed;z-index:-1;pointer-events:none;opa
 #prize-grid .prize-image img{object-fit:contain;min-height:0}
 #results .result-section{border-top:4px solid #a62943}
 #results .result-section+section,#results .result-section:nth-child(2){border-top-color:#18604e}
-#results .result-section:nth-child(2):after{content:"";display:block;background:url(assets/helpers.webp) no-repeat center/contain;height:170px;margin-top:12px}
+#results .result-section:nth-child(2):after{content:"";display:block;background:url(assets/winner-penguin.webp) no-repeat center/contain;height:170px;margin-top:12px}
 #results .empty{background:linear-gradient(#fffcf6,#fbf1dc);border-radius:16px}
 #results .winner-prize{border-color:#dec69a;background:#fffcf4}
 @media(max-width:760px){
@@ -101,7 +101,7 @@ body:before{content:"";inset:0;position:fixed;z-index:-1;pointer-events:none;opa
  #play .tale>div:before,.view .page-hero .eyebrow{font-size:11px;margin-bottom:4px}
  #prize-grid>.prize-card:only-child{display:block}
  #prize-grid>.prize-card:only-child .prize-image{height:220px}
- #play .identity:after{min-height:76px}
+ #play .identity:after{min-height:105px}
 }
 @media(min-width:761px){
  #play .tale:before,.view .page-hero:before{background-size:100% 100%,min(100%,1120px) auto;background-position:center,right center}
