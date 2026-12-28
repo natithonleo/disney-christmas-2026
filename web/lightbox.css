@@ -1,0 +1,35 @@
+/* Public activity photographs only; leave banners and admin forms unchanged. */
+.lb-photo{position:relative;cursor:zoom-in}
+.lb-photo>img{cursor:zoom-in}
+.lb-photo>.lb-trigger{position:absolute;z-index:3;top:10px;right:10px;display:grid;place-items:center;width:42px;height:42px;min-height:42px;padding:0;color:#ffe6ad;background:#10233bea;border:1px solid #e6c882;border-radius:50%;box-shadow:0 2px 8px #0004;cursor:zoom-in}
+.lb-trigger svg{width:23px;height:23px}
+.lb-trigger:hover{background:#1f5a48}
+#event-lightbox{box-sizing:border-box;width:min(94vw,1120px);max-width:none;max-height:94vh;max-height:94dvh;height:min(94vh,850px);height:min(94dvh,850px);padding:0;overflow:hidden;background:#101e35;color:#fff8e9;border:1px solid #d6b36e;border-radius:18px;box-shadow:0 22px 80px #0009;text-align:left}
+#event-lightbox[open]{display:flex;flex-direction:column}
+#event-lightbox::backdrop{background:rgba(5,10,23,.87)}
+#event-lightbox .lb-head,#event-lightbox .lb-footer{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#162641;flex-shrink:0}
+#event-lightbox .lb-head{border-bottom:1px solid #d6b36e55}
+#event-lightbox .lb-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffe4a7;font-size:clamp(15px,2vw,19px);margin:0;line-height:1.5}
+#event-lightbox .lb-stage{position:relative;flex:1;min-height:0;overflow:hidden;display:grid;place-items:center;touch-action:none;overscroll-behavior:contain;user-select:none;background:radial-gradient(ellipse,#233653,#0b1525);cursor:zoom-in}
+#event-lightbox .lb-stage[data-zoomed="true"]{cursor:grab}
+#event-lightbox .lb-stage[data-dragging="true"]{cursor:grabbing}
+#event-lightbox canvas{display:block;max-width:none;max-height:none;transform-origin:center;pointer-events:none}
+#event-lightbox canvas[hidden],#event-lightbox [hidden]{display:none!important}
+#event-lightbox .lb-message{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;color:#e8d7b5;pointer-events:none}
+#event-lightbox .lb-footer{border-top:1px solid #d6b36e55;justify-content:center;flex-wrap:wrap}
+#event-lightbox button{flex:none;min-width:42px;min-height:44px;padding:7px 12px;border:1px solid #e6c88270;background:#253b56;color:#fff2cc;font-size:15px;border-radius:9px;box-shadow:none;white-space:nowrap}
+#event-lightbox button:hover:not(:disabled){background:#225d4b}
+#event-lightbox button:disabled{opacity:.4}
+#event-lightbox .lb-zoom-group,#event-lightbox .lb-nav-group{display:flex;gap:6px;align-items:center}
+#event-lightbox .lb-percent,#event-lightbox .lb-count{min-width:58px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+#event-lightbox .lb-help{font-size:12px;color:#c7d2e4;width:100%;text-align:center;margin:0}
+@media(max-width:560px){#event-lightbox{width:calc(100vw - 16px);height:94vh;height:94dvh;border-radius:13px}#event-lightbox .lb-head,#event-lightbox .lb-footer{padding:8px;gap:7px}#event-lightbox button{padding:7px 9px;font-size:14px}#event-lightbox .lb-help{font-size:11px}.lb-photo>.lb-trigger{top:7px;right:7px}}
+
+/* Winner photographs (visible only when winner announcements are enabled). */
+.winner-entry.result-item{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0}
+.winner-info{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
+.winner-photo{position:relative;display:grid;place-items:center;width:100%;max-width:360px;aspect-ratio:4/3;grid-template-rows:minmax(0,1fr);overflow:hidden;border-radius:12px;background:#fffdf6;border:1px solid #e0cfac}
+.winner-photo>img,.winner-photo>.drive-photo{width:100%;height:100%;min-height:0;object-fit:contain}
+.winner-admin-thumb{width:80px;height:64px;display:grid;place-items:center;background:#f6f8fa;border-radius:8px;overflow:hidden}
+.winner-admin-thumb img{width:100%;height:100%;object-fit:contain}
+#winner-image-editor{min-width:0;grid-column:1/-1}
